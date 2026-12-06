@@ -51,6 +51,7 @@ _: {
       "tailscale-app"
       "tldraw"
       "vlc"
+      "yubico-authenticator"
       "zed"
       "zen"
     ];

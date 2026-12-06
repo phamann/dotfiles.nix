@@ -39,6 +39,7 @@ in
 
         # secrets
         _1password-cli
+        yubikey-manager # ykman
       ]
       ++ optionals isDarwin [
         # macOS-only — meta.platforms restricts to darwin.
