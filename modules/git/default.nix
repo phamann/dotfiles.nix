@@ -1,10 +1,12 @@
 {
+  pkgs,
   lib,
   config,
   ...
 }:
 let
-  inherit (lib) mkEnableOption mkIf;
+  inherit (lib) mkEnableOption mkIf optionalAttrs;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   cfg = config.modules.git;
 in
 {
@@ -28,6 +30,13 @@ in
         };
         core = {
           hooksPath = "~/.git-hooks";
+        }
+        // optionalAttrs isDarwin {
+          # Apple's /usr/bin/ssh is built without a FIDO SecurityKeyProvider,
+          # so it can't use the YubiKey ed25519-sk key (modules/ssh). Give
+          # git nixpkgs' openssh, which has libfido2; interactive ssh stays
+          # Apple's so UseKeychain keeps working.
+          sshCommand = "${pkgs.openssh}/bin/ssh";
         };
         init = {
           defaultBranch = "main";
