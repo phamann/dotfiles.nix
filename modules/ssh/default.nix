@@ -55,11 +55,15 @@ in
           User = "git";
           Port = 443;
           # YubiKey ed25519-sk resident key (touch to use); recover the
-          # handle on a new machine with `ssh-keygen -K`. Listed before the
-          # Host * id_ed25519, which stays as a fallback when unplugged.
+          # handle on a new machine with `ssh-keygen -K`.
           IdentityFile = "~/.ssh/id_ed25519_sk_github";
-          # The agent (rex/launchd) can't drive a FIDO key; let ssh use the
-          # handle directly. There's no passphrase to cache anyway.
+          # ssh offers agent-loaded keys before any IdentityFile, so with the
+          # agent on, id_ed25519 (Host *) always won and the YubiKey was never
+          # tried. Without it, keys go in IdentityFile order: YubiKey first,
+          # then id_ed25519 as a fallback that needs its passphrase typed, so
+          # nothing unattended gets past without a touch. The agent (rex/
+          # launchd) can't drive a FIDO key anyway.
+          IdentityAgent = "none";
           AddKeysToAgent = "no";
           # Share one connection for ControlPersist (30m, from Host *), so a
           # single touch covers a burst of fetches and pushes.
