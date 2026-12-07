@@ -108,6 +108,9 @@ in
             # server name matches every tool (MCP rules don't support __*).
             "mcp__claude_ai_Grafana_Cloud"
             "mcp__claude_ai_LaunchDarkly"
+            # The standalone `launchdarkly` MCP server is a separate namespace
+            # from the claude.ai connector above.
+            "mcp__launchdarkly__update-targeting-rules"
             "mcp__incident_io__*"
           ];
         };
